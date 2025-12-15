@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>樱语 | 我的大学时光</title>
+    <!-- 外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sakura: {
+                            light: '#FDF2F8',
+                            DEFAULT: '#F8C8DC',
+                            dark: '#E8A8C4',
+                            text: '#8B5A7E'
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', '思源宋体', 'PingFang SC', 'sans-serif'],
+                    },
+                    animation: {
+                        'fall': 'fall 8s linear infinite',
+                    },
+                    keyframes: {
+                        fall: {
+                            '0%': { transform: 'translateY(-10px) rotate(0deg)', opacity: 0 },
+                            '10%': { opacity: 1 },
+                            '90%': { opacity: 1 },
+                            '100%': { transform: 'translateY(100vh) rotate(360deg)', opacity: 0 },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- 核心样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .sakura-petal {
+                position: absolute;
+                background-color: #F8C8DC;
+                border-radius: 100% 0;
+                opacity: 0.7;
+                z-index: 0;
+            }
+            .text-shadow-sm {
+                text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            }
+        }
+        
+        body {
+            background-color: #FFFEFE;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: #E8A8C4;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(232, 168, 196, 0.1);
+        }
+    </style>
+</head>
+<body class="text-sakura-text">
+    <!-- 樱花飘落特效 -->
+    <div id="sakura-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- 导航栏 -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="text-xl font-light tracking-wider text-sakura-dark">樱语</a>
+                
+                <!-- 桌面端导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-sakura-text/80 hover:text-sakura-dark text-sm tracking-wide">首页</a>
+                    <a href="#about" class="nav-link text-sakura-text/80 hover:text-sakura-dark text-sm tracking-wide">关于我</a>
+                    <a href="#moments" class="nav-link text-sakura-text/80 hover:text-sakura-dark text-sm tracking-wide">校园时光</a>
+                    <a href="#contact" class="nav-link text-sakura-text/80 hover:text-sakura-dark text-sm tracking-wide">与我联系</a>
+                </nav>
+                
+                <!-- 移动端菜单 -->
+                <div class="md:hidden">
+                    <button id="menuBtn" class="text-sakura-text/80 hover:text-sakura-dark focus:outline-none">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobileMenu" class="md:hidden hidden pb-4 pt-2">
+                <div class="flex flex-col space-y-4 text-center">
+                    <a href="#home" class="py-2 text-sakura-text/80 hover:text-sakura-dark">首页</a>
+                    <a href="#about" class="py-2 text-sakura-text/80 hover:text-sakura-dark">关于我</a>
+                    <a href="#moments" class="py-2 text-sakura-text/80 hover:text-sakura-dark">校园时光</a>
+                    <a href="#contact" class="py-2 text-sakura-text/80 hover:text-sakura-dark">与我联系</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-16 relative">
+        <!-- 首页英雄区 -->
+        <section id="home" class="min-h-[90vh] flex items-center relative overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-15">
+                <img src="https://picsum.photos/seed/sakura/1920/1080" alt="樱花背景" class="w-full h-full object-cover">
+            </div>
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 z-10 py-20">
+                <div class="max-w-2xl mx-auto text-center">
+                    <h1 class="text-[clamp(1.8rem,5vw,2.8rem)] font-light text-sakura-text mb-6 tracking-wide text-shadow-sm">
+                        樱花落满肩，青春恰自来
+                    </h1>
+                    <p class="text-sakura-text/80 text-lg mb-10 leading-relaxed">
+                        记录大学时光的美好瞬间<br>收藏青春里的温柔与成长
+                    </p>
+                    <a href="#about" class="inline-block px-8 py-3 border border-sakura-dark text-sakura-dark hover:bg-sakura-dark hover:text-white transition-all duration-300 rounded-sm">
+                        认识我吧
+                    </a>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+                <a href="#about" class="text-sakura-dark/70 hover:text-sakura-dark animate-bounce">
+                    <i class="fa fa-angle-down text-2xl"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 关于我（强化个人信息） -->
+        <section id="about" class="py-20 bg-sakura-light/30">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-2xl font-light tracking-wide mb-3">关于我</h2>
+                        <div class="w-16 h-[1px] bg-sakura-dark/50 mx-auto"></div>
+                    </div>
+                    
+                    <div class="flex flex-col lg:flex-row items-center gap-12">
+                        <!-- 个人照片 -->
+                        <div class="w-full lg:w-2/5">
+                            <div class="rounded-lg overflow-hidden shadow-sm">
+                                <img src="https://img0.baidu.com/it/u=1712880929,894581266&fm=253&app=138&f=JPEG?w=1068&h=800" alt="个人照片" class="w-full h-auto">
+                            </div>
+                            
+                            <!-- 个人信息卡片 -->
+                            <div class="mt-8 bg-white rounded-lg shadow-sm p-6">
+                                <h3 class="text-lg font-light mb-4 text-sakura-dark border-b border-sakura-light/50 pb-2">
+                                    基本信息
+                                </h3>
+                                
+                                <ul class="space-y-3 text-sm">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-user text-sakura-dark mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="text-sakura-text/60">姓名：</span>
+                                            <span class="text-sakura-text">程青训</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-graduation-cap text-sakura-dark mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="text-sakura-text/60">学校：</span>
+                                            <span class="text-sakura-text">贵州中医药大学时珍学院</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-book text-sakura-dark mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="text-sakura-text/60">专业：</span>
+                                            <span class="text-sakura-text">数据科学与大数据技术</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-calendar text-sakura-dark mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="text-sakura-text/60">年级：</span>
+                                            <span class="text-sakura-text">2023级 大三</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-location-arrow text-sakura-dark mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="text-sakura-text/60">坐标：</span>
+                                            <span class="text-sakura-text">贵州 贵阳</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-star text-sakura-dark mt-1 mr-3"></i>
+                                        <div>
+                                            <span class="text-sakura-text/60">兴趣：</span>
+                                            <span class="text-sakura-text">阅读、摄影、旅行、书法</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- 个人介绍 -->
+                        <div class="w-full lg:w-3/5 text-sakura-text/90 leading-relaxed">
+                            <div class="bg-white rounded-lg shadow-sm p-8 mb-8">
+                                <h3 class="text-lg font-light mb-4 text-sakura-dark">自我介绍</h3>
+                                <p class="mb-4">
+                                    你好呀～我是小程，一个热爱文字与生活的大学生。目前就读于贵州中医药大学时珍学院数据科学与大数据技术专业，大三在读。
+                                </p>
+                                <p class="mb-4">
+                                    我喜欢用文字记录生活，用镜头捕捉美好。课余时间，我常泡在图书馆看书，或是带着相机在校园里走走停停，记录樱花飘落的瞬间、图书馆的光影、食堂的烟火气。
+                                </p>
+                                <p class="mb-4">
+                                    作为文学爱好者，我热爱教育事业，梦想成为一名温柔又有力量的语文老师，把文字的美好传递给更多人。同时，我也是学校文学社的成员，喜欢和志同道合的朋友们一起探讨文学、分享感悟。
+                                </p>
+                                <p>
+                                    这个小小的博客，是我记录大学生活的角落，也是我与世界对话的窗口。愿这里的文字和图片，能让你感受到校园生活的美好与温暖。
+                                </p>
+                            </div>
+                            
+                            <!-- 学业与成就 -->
+                            <div class="bg-white rounded-lg shadow-sm p-8">
+                                <h3 class="text-lg font-light mb-4 text-sakura-dark">学业与成长</h3>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="border-l-2 border-sakura-light pl-4 py-1">
+                                        <p class="text-sm text-sakura-text/80 mb-1">2023.09</p>
+                                        <p class="text-sakura-text">专业成绩优异</p>
+                                    </div>
+                                    <div class="border-l-2 border-sakura-light pl-4 py-1">
+                                        <p class="text-sm text-sakura-text/80 mb-1">2023.12</p>
+                                        <p class="text-sakura-text">校文学社「最佳撰稿人」</p>
+                                    </div>
+                                    <div class="border-l-2 border-sakura-light pl-4 py-1">
+                                        <p class="text-sm text-sakura-text/80 mb-1">2024.03</p>
+                                        <p class="text-sakura-text">校园摄影大赛「人文组」三等奖</p>
+                                    </div>
+                                    <div class="border-l-2 border-sakura-light pl-4 py-1">
+                                        <p class="text-sm text-sakura-text/80 mb-1">2024.06</p>
+                                        <p class="text-sakura-text">暑期支教志愿者，获「优秀志愿者」称号</p>
+                                    </div>
+                                    <div class="border-l-2 border-sakura-light pl-4 py-1">
+                                        <p class="text-sm text-sakura-text/80 mb-1">2024.09</p>
+                                        <p class="text-sakura-text">院级师范生技能大赛二等奖</p>
+                                    </div>
+                                    <div class="border-l-2 border-sakura-light pl-4 py-1">
+                                        <p class="text-sm text-sakura-text/80 mb-1">2025.12</p>
+                                        <p class="text-sakura-text">想要进行一场环球旅行</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- 技能标签 -->
+                                <div class="mt-6">
+                                    <h4 class="text-sm font-light mb-3 text-sakura-text/80">技能与特长</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 bg-sakura-light/50 text-sakura-dark text-xs rounded-full">文案写作</span>
+                                        <span class="px-3 py-1 bg-sakura-light/50 text-sakura-dark text-xs rounded-full">摄影</span>
+                                        <span class="px-3 py-1 bg-sakura-light/50 text-sakura-dark text-xs rounded-full">硬笔书法</span>
+                                        <span class="px-3 py-1 bg-sakura-light/50 text-sakura-dark text-xs rounded-full">旅行设计</span>
+                                        <span class="px-3 py-1 bg-sakura-light/50 text-sakura-dark text-xs rounded-full">朗诵</span>
+                                        <span class="px-3 py-1 bg-sakura-light/50 text-sakura-dark text-xs rounded-full">简单视频剪辑</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 校园时光 -->
+        <section id="moments" class="py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-2xl font-light tracking-wide mb-3">校园时光</h2>
+                    <div class="w-16 h-[1px] bg-sakura-dark/50 mx-auto"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 时光卡片1 -->
+                    <article class="card bg-white rounded-lg overflow-hidden shadow-sm">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/seed/campus1/800/600" alt="图书馆时光" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs text-sakura-dark/70 mb-3">2025.04 · 图书馆的午后</div>
+                            <h3 class="text-lg font-light mb-3 hover:text-sakura-dark transition-colors">
+                                <a href="#">春日图书馆，书香伴花开</a>
+                            </h3>
+                            <p class="text-sakura-text/70 text-sm line-clamp-3">
+                                午后的阳光透过玻璃窗洒在书页上，伴着窗外飘落的樱花，在文字的世界里度过温柔的时光。
+                            </p>
+                        </div>
+                    </article>
+                    
+                    <!-- 时光卡片2 -->
+                    <article class="card bg-white rounded-lg overflow-hidden shadow-sm">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/seed/campus2/800/600" alt="樱花道" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs text-sakura-dark/70 mb-3">2025.03 · 樱花大道</div>
+                            <h3 class="text-lg font-light mb-3 hover:text-sakura-dark transition-colors">
+                                <a href="#">樱花落满肩，春风拂校园</a>
+                            </h3>
+                            <p class="text-sakura-text/70 text-sm line-clamp-3">
+                                每年三月，校园的樱花大道总会成为最美的风景，和朋友们一起拍照、散步，定格这美好的瞬间。
+                            </p>
+                        </div>
+                    </article>
+                    
+                    <!-- 时光卡片3 -->
+                    <article class="card bg-white rounded-lg overflow-hidden shadow-sm">
+                        <div class="h-48 overflow-hidden">
+                            <img src="https://picsum.photos/seed/campus3/800/600" alt="社团活动" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-6">
+                            <div class="text-xs text-sakura-dark/70 mb-3">2025.02 · 文学社</div>
+                            <h3 class="text-lg font-light mb-3 hover:text-sakura-dark transition-colors">
+                                <a href="#">以文会友，不负韶华</a>
+                            </h3>
+                            <p class="text-sakura-text/70 text-sm line-clamp-3">
+                                加入文学社是大学最正确的选择之一，和志同道合的朋友们一起读书、写作、分享，收获满满。
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系我 -->
+        <section id="contact" class="py-20 bg-sakura-light/30">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-16">
+                        <h2 class="text-2xl font-light tracking-wide mb-3">与我联系</h2>
+                        <div class="w-16 h-[1px] bg-sakura-dark/50 mx-auto"></div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-sm p-8">
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm text-sakura-text/70 mb-2">姓名</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-sakura-light rounded-sm focus:outline-none focus:border-sakura-dark transition-all duration-300 bg-white/80" placeholder="请输入你的名字">
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-sakura-text/70 mb-2">微信/邮箱</label>
+                                    <input type="text" class="w-full px-4 py-2 border border-sakura-light rounded-sm focus:outline-none focus:border-sakura-dark transition-all duration-300 bg-white/80" placeholder="方便我联系你">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm text-sakura-text/70 mb-2">想说的话</label>
+                                <textarea rows="5" class="w-full px-4 py-2 border border-sakura-light rounded-sm focus:outline-none focus:border-sakura-dark transition-all duration-300 bg-white/80 resize-none" placeholder="分享你的校园故事，或者只是打个招呼～"></textarea>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="px-8 py-2 bg-sakura-dark text-white hover:bg-sakura-dark/90 transition-all duration-300 rounded-sm">
+                                    发送消息
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="text-center mt-12 text-sakura-text/70">
+                        <p class="mb-4">也可以通过这些方式找到我</p>
+                        <div class="flex justify-center space-x-8">
+                            <a href="#" class="text-sakura-dark/80 hover:text-sakura-dark transition-colors">
+                                <i class="fa fa-weixin text-xl"></i>
+                            </a>
+                            <a href="#" class="text-sakura-dark/80 hover:text-sakura-dark transition-colors">
+                                <i class="fa fa-envelope text-xl"></i>
+                            </a>
+                            <a href="#" class="text-sakura-dark/80 hover:text-sakura-dark transition-colors">
+                                <i class="fa fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-sakura-dark/80 hover:text-sakura-dark transition-colors">
+                                <i class="fa fa-qzone text-xl"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="mt-6 text-sm">
+                            <p>微信：linwanying_2022</p>
+                            <p class="mt-1">邮箱：wan樱@jiangnan.edu.cn</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="py-10 bg-white border-t border-sakura-light/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-sakura-dark mb-4">樱语</div>
+                <p class="text-sakura-text/50 text-sm mb-6">© 2025 林晚樱 · 江南大学</p>
+                <div class="text-xs text-sakura-text/40">愿青春如樱花般绚烂，如春光般明媚</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-sakura-dark/90 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-sm hover:bg-sakura-dark transition-all duration-300 opacity-0 invisible z-10">
+        <i class="fa fa-angle-up"></i>
+    </button>
+
+    <!-- 核心交互脚本 -->
+    <script>
+        // 樱花飘落特效
+        function createSakuraPetals() {
+            const container = document.getElementById('sakura-container');
+            container.innerHTML = '';
+            const petalCount = 20;
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('sakura-petal');
+                
+                // 随机样式
+                const size = Math.random() * 10 + 5;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.left = `${Math.random() * 100}vw`;
+                petal.style.top = `${Math.random() * -100}px`;
+                petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                // 随机动画
+                const duration = Math.random() * 6 + 6;
+                const delay = Math.random() * 8;
+                petal.style.animation = `fall ${duration}s linear ${delay}s infinite`;
+                
+                container.appendChild(petal);
+            }
+        }
+
+        // 初始化
+        window.addEventListener('load', () => {
+            createSakuraPetals();
+            
+            // 移动端菜单
+            const menuBtn = document.getElementById('menuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            
+            // 返回顶部
+            const backToTopBtn = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                // 导航栏阴影
+                document.querySelector('header').classList.toggle('shadow-sm', window.scrollY > 50);
+                
+                // 返回顶部按钮
+                if (window.scrollY > 500) {
+                    backToTopBtn.classList.remove('opacity-0', 'invisible');
+                    backToTopBtn.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopBtn.classList.add('opacity-0', 'invisible');
+                    backToTopBtn.classList.remove('opacity-100', 'visible');
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    mobileMenu.classList.add('hidden');
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+        
+        // 窗口变化重新生成樱花
+        window.addEventListener('resize', createSakuraPetals);
+    </script>
+</body>
+</html>
